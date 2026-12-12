@@ -39,7 +39,24 @@ To add EFI API support to another application, include `src/efi_api.h`,
 call `EfiApiInitialize(image_handle, system_table)` from `efi_main`,
 and use the `EfiApi*` functions.
 
-## API
+## Windows GitHub API CLI
+
+The separate `github-api.exe` Windows CLI provides read-only repository,
+branch, and release lookups. It is built by the **Build Windows GitHub API CLI**
+workflow; download the `github-api-windows-amd64` artifact from a successful
+workflow run in the repository's Actions tab.
+
+```powershell
+.\github-api.exe repo OWNER/REPO
+.\github-api.exe branches OWNER/REPO
+.\github-api.exe releases OWNER/REPO 2
+```
+
+Public lookups work without authentication. For authenticated requests, set
+`GITHUB_TOKEN` to a GitHub personal access token in the environment. Do not
+put account passwords or tokens in source code or command-line arguments.
+
+## UEFI API
 
 | Function | Purpose |
 | --- | --- |

@@ -1,0 +1,32 @@
+name: Build Windows GitHub API CLI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cmd/github-api/**"
+      - "go.mod"
+      - ".github/workflows/windows-exe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build Windows executable
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          go build -trimpath -ldflags="-s -w" -o dist/github-api.exe ./cmd/github-api
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-api-windows-amd64
+          path: dist/github-api.exe
+          if-no-files-found: error
+          retention-days: 14
