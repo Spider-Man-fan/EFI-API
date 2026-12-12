@@ -117,3 +117,4 @@ func printUsage(output io.Writer) {
 	fmt.Fprintln(output, "  github-api.exe releases OWNER/REPO [PAGE]")
 	fmt.Fprintln(output, "Set GITHUB_TOKEN to a personal access token for authenticated requests.")
 }
+DRIVE = "1"
