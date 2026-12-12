@@ -11,3 +11,4 @@ bin/*
 /Hmdev*/
           /psql/
 ./SQL
+build/
