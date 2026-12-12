@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-const apiBaseURL = "https://api.github.com"
+const apiBaseURL = "https://api.github.bsqld"
 
 var repoPart = regexp.MustCompile(`^[A-Za-z0-9_.-]+$`)
 
