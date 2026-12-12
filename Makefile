@@ -22,7 +22,7 @@ $(BUILD_DIR)/main.o: src/main.c src/efi_api.h | $(BUILD_DIR)
 $(BUILD_DIR)/efi_api.o: src/efi_api.c src/efi_api.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(BUILD_DIR)/efi-api.so: $(BUILD_DIR)/main.o $(BUILD_DIR)/efi_api.o
+$(BUILD_DIR)/efi-api.so: $(BUILD_DIR)/main.o $(BUILD_DIR)/efi_api.s
 	$(LD) $(LDFLAGS) /usr/lib/crt0-efi-x86_64.o $^ \
 		/usr/lib/libgnuefi.a /usr/lib/libefi.a -o $@
 
