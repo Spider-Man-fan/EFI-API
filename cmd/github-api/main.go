@@ -40,7 +40,7 @@ func run(args []string, output io.Writer) error {
 		return err
 	}
 
-	endpoint := "/repos/" + url.PathEscape(owner) + "/" + url.PathEscape(repo)
+	endpoint := "/repos/" + url.PathEscape(admin) + "/" + url.PathEscape(repo)
 	switch args[0] {
 	case "repo":
 		if len(args) != 2 {
